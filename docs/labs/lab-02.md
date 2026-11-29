@@ -84,6 +84,8 @@ Look for these signs that indicate you need factorization:
 2. The same calculation appears multiple times
 3. Only the values change, but the logic stays the same
 
+An e-hailing app works out every fare the same way: a RM3.00 base fare, plus RM0.80 for every km.
+
 <Do>
 
 Copy this into `exercise.py` and run it:
@@ -91,33 +93,30 @@ Copy this into `exercise.py` and run it:
 </Do>
 
 ```python
-# Calculating areas without factorization
-pi = 3.14159
+# Trip 1
+distance1 = 5
+fare1 = 3.00 + 0.80 * distance1
+print(f"Trip 1 ({distance1} km): RM{fare1:.2f}")
 
-# Circle 1
-radius1 = 5
-area1 = pi * radius1 * radius1
-print(f"Circle 1 (radius {radius1}): Area = {area1:.2f}")
+# Trip 2
+distance2 = 12
+fare2 = 3.00 + 0.80 * distance2
+print(f"Trip 2 ({distance2} km): RM{fare2:.2f}")
 
-# Circle 2
-radius2 = 10
-area2 = pi * radius2 * radius2
-print(f"Circle 2 (radius {radius2}): Area = {area2:.2f}")
-
-# Circle 3
-radius3 = 7
-area3 = pi * radius3 * radius3
-print(f"Circle 3 (radius {radius3}): Area = {area3:.2f}")
+# Trip 3
+distance3 = 8
+fare3 = 3.00 + 0.80 * distance3
+print(f"Trip 3 ({distance3} km): RM{fare3:.2f}")
 ```
 
 ```console
 $ uv run python labs/lab02/exercise.py
-Circle 1 (radius 5): Area = 78.54
-Circle 2 (radius 10): Area = 314.16
-Circle 3 (radius 7): Area = 153.94
+Trip 1 (5 km): RM7.00
+Trip 2 (12 km): RM12.60
+Trip 3 (8 km): RM9.40
 ```
 
-Notice how `pi * radius * radius` appears three times? This is a perfect candidate for factorization.
+Notice how `3.00 + 0.80 * distance` appears three times? Only the distance changes. This is a perfect candidate for factorization.
 
 ### Refactoring with Functions
 
@@ -130,25 +129,27 @@ Replace the code above with this factorized version and run it:
 </Do>
 
 ```python
-def calculate_circle_area(radius):
-    pi = 3.14159
-    area = pi * radius * radius
-    return area
+def calculate_fare(distance):
+    base_fare = 3.00
+    rate_per_km = 0.80
+    return base_fare + rate_per_km * distance
 
-# Now the calculation is defined once and reused
-area1 = calculate_circle_area(5)
-print(f"Circle 1 (radius 5): Area = {area1:.2f}")
+# Now the fare is worked out in one place and reused
+print(f"Trip 1 (5 km): RM{calculate_fare(5):.2f}")
+print(f"Trip 2 (12 km): RM{calculate_fare(12):.2f}")
+print(f"Trip 3 (8 km): RM{calculate_fare(8):.2f}")
+```
 
-area2 = calculate_circle_area(10)
-print(f"Circle 2 (radius 10): Area = {area2:.2f}")
-
-area3 = calculate_circle_area(7)
-print(f"Circle 3 (radius 7): Area = {area3:.2f}")
+```console
+$ uv run python labs/lab02/exercise.py
+Trip 1 (5 km): RM7.00
+Trip 2 (12 km): RM12.60
+Trip 3 (8 km): RM9.40
 ```
 
 The output is the same. The benefits are immediate:
-- If you need to calculate 100 circles, you just call the function 100 times
-- If you need a more precise value of pi (3.14159265), you change only one line
+- If you need 100 trips, you just call the function 100 times
+- If the rate goes up to RM0.90 per km, you change only one line
 - The code is shorter and easier to read
 
 ## Single Responsibility Principle
