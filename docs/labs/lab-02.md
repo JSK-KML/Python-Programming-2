@@ -44,7 +44,38 @@ Every time this lab says **run it**, save the file with `Ctrl` + `S` and run `uv
 
 ## Factorization: Don't Repeat Yourself
 
-Factorization is the process of taking repeated code and extracting it into a reusable function. This is one of the most important principles in programming.
+In programming, **factorization** means taking code that repeats, writing it once as a function, and calling that function instead. The idea comes straight from maths.
+
+### Factorizing in Maths
+
+You already factorize in maths. Look at this expression:
+
+$$4x + 4y + 4z$$
+
+The $4$ appears in every term. Factorizing takes it out and writes it **once**:
+
+$$4x + 4y + 4z = 4(x + y + z)$$
+
+Only the parts that are different, $x$, $y$ and $z$, stay inside the brackets. Both sides give the same answer. The right side just doesn't repeat itself.
+
+### Factorizing Code
+
+Code repeats in the same way. To find the area of three circles you might write `3.14159 * 5 * 5`, `3.14159 * 10 * 10` and `3.14159 * 7 * 7`. The formula is the same every time; only the radius changes.
+
+So factorize it: take the formula out and write it once, as a function. Only the radius stays behind, as the argument.
+
+<FactorDiagram num="2.1" caption="Factorizing in maths and in code. Blue is the same every time and is written once. Orange is different each time and stays inside the brackets." />
+
+| In maths | In code |
+|---|---|
+| The common factor, $4$ | The function body, `3.14159 * radius * radius` |
+| The parts that differ, $x$, $y$, $z$ | The arguments, `5`, `10`, `7` |
+| $4(x + y + z)$ writes the $4$ once | `calculate_circle_area` holds the formula once |
+| Same value as before factorizing | Same output as before factorizing |
+
+::: tip Why factorize?
+If the $4$ becomes a $5$, you change one number in $4(x + y + z)$, not three. In the same way, if you need a more precise value of pi, you change one line in the function, not every calculation.
+:::
 
 ### Identifying Repetition
 

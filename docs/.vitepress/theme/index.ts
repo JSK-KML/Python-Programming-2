@@ -36,6 +36,7 @@ import Check from './components/ui/Check.vue'
 import YourDetails from './components/ui/YourDetails.vue'
 import Do from './components/ui/Do.vue'
 import FunctionParts from './components/ui/FunctionParts.vue'
+import FactorDiagram from './components/ui/FactorDiagram.vue'
 import { loadDetails, fillPage } from './components/ui/your-details.js'
 import { markTerminalBlocks } from './terminal.js'
 
@@ -57,7 +58,8 @@ export default {
       // <Do>…</Do> = an instruction line (brand colour, semi-bold, no box).
       Do,
       // Lab figures drawn inline so they follow the site's fonts and light/dark colours.
-      FunctionParts
+      FunctionParts,
+      FactorDiagram
     }
     for (const [name, comp] of Object.entries(ui)) app.component(name, comp)
   },
