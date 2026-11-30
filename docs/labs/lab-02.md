@@ -314,7 +314,7 @@ The program must still print exactly the same output.
 
 ## Chaining Functions
 
-Once each function does one job, you can connect them: the value one function **returns** becomes the **argument** of the next. This is called **chaining**. Think of an assembly line: each station does its part and passes the result on.
+A function can call **other functions inside its own body**. It hands them values, gets their results back, and uses those results to do its own job. This is called **chaining**. Think of a manager who doesn't do every task alone: they pass each part to the right person and put the answers together.
 
 ### One Job Each
 
@@ -353,45 +353,45 @@ def get_comment(grade):
         return "Try again"
 ```
 
-### Pass the Result Along
+### A Function That Calls Functions
+
+`make_report` does the whole job by calling the three functions inside its body. The value each one returns is passed on to the next.
 
 <Do>
 
-Add these lines at the bottom and run it:
+Add `make_report` under the other three functions, then the two calls at the bottom, and run it:
 
 </Do>
 
 ```python
-percentage = calculate_percentage(42, 50)
-grade = get_grade(percentage)
-comment = get_comment(grade)
-print(percentage, grade, comment)
-```
+def make_report(score, full_marks):
+    percentage = calculate_percentage(score, full_marks)
+    grade = get_grade(percentage)
+    return get_comment(grade)
 
-```console
-$ uv run python labs/lab02/exercise.py
-84.0 A Excellent
-```
 
-Follow the value: `42, 50` go into `calculate_percentage` and `84.0` comes out. `84.0` goes into `get_grade` and `"A"` comes out. `"A"` goes into `get_comment` and `"Excellent"` comes out.
-
-### Chain in One Line
-
-You can also put one call directly inside another, without the variables in between:
-
-```python
-print(get_comment(get_grade(calculate_percentage(42, 50))))
+print(make_report(42, 50))
+print(make_report(30, 50))
 ```
 
 ```console
 $ uv run python labs/lab02/exercise.py
 Excellent
+Pass
 ```
 
-**Python** works from the **inside out**: first `calculate_percentage`, then `get_grade`, then `get_comment`.
+Follow the value inside `make_report(42, 50)`:
 
-::: tip Which way to write it?
-The step-by-step version is easier to read and to check in the debugger. Use the one-line version only for short chains.
+| Line in `make_report` | Calls | Gets back |
+|---|---|---|
+| `percentage = calculate_percentage(score, full_marks)` | `calculate_percentage(42, 50)` | `84.0` |
+| `grade = get_grade(percentage)` | `get_grade(84.0)` | `"A"` |
+| `return get_comment(grade)` | `get_comment("A")` | `"Excellent"` |
+
+`make_report` then returns `"Excellent"` to the line that called it, and `print` shows it. From the outside, you only call **one** function; the chain happens inside it.
+
+::: tip Watch it in the debugger
+Put a breakpoint on `print(make_report(42, 50))` and keep clicking **Step Into**. The yellow line jumps into `make_report`, then into each function it calls, and back again.
 :::
 
 ### The Order Python Runs It
