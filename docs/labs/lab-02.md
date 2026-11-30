@@ -242,6 +242,76 @@ If the passing grade changes to 60, you only modify `determine_status()`. The ot
 If you can't describe what a function does in 5 words or less, it probably does too much and should be split.
 :::
 
+## Exercise 1: Mall Parking <Badge type="warning" text="Task" />
+
+<Do>
+
+Open `labs/lab02/exercise1/exercise1.py`.
+
+</Do>
+
+**Situation:**
+
+A shopping mall charges for parking based on how long a car stays:
+
+| Time parked | Fee |
+|---|---|
+| 15 minutes or less | Free |
+| First hour | RM3.00 |
+| Every extra hour, or part of an hour | RM2.00 |
+| Most a car pays in one visit | RM20.00 |
+
+The mall's program already works, but every car is handled by one long block that does everything at once: it turns the entry and exit times into minutes, works out the fee, and prints the ticket. The block is then copied for every car.
+
+**Task:**
+
+Break the code into functions that each do **one job**, then use them so that no calculation is repeated:
+
+1. `time_to_minutes`: turns a time of day into minutes
+2. `calculate_parking_fee`: works out the fee for a parking stay
+
+The program must still print exactly the same output.
+
+## Exercise 2: Kedai Order <Badge type="warning" text="Task" />
+
+<Do>
+
+Open `labs/lab02/exercise2/exercise2.py`.
+
+</Do>
+
+**Situation:**
+
+A kedai takes delivery orders. The bill is worked out in two steps.
+
+First, the discount on the order:
+
+| Order amount | Discount |
+|---|---|
+| RM200 or more | 15% |
+| RM100 or more | 10% |
+| RM50 or more | 5% |
+| Below RM50 | None |
+
+Then, the delivery fee on the amount after the discount:
+
+| Amount after discount | Delivery fee |
+|---|---|
+| RM80 or more | Free |
+| Below RM80, up to 5 km | RM5.00 |
+| Below RM80, more than 5 km | RM5.00 + RM1.50 for every km after 5 km |
+
+The program already works, but each order is one long block that works out the discount, the delivery fee and the total all together, copied for every order.
+
+**Task:**
+
+Break the code into functions that each do **one job**, then use them so that no calculation is repeated:
+
+1. `calculate_discount`: works out the discount on an order
+2. `calculate_delivery_fee`: works out the delivery fee
+
+The program must still print exactly the same output.
+
 ## Decomposition: Breaking Down Complex Problems
 
 Decomposition is the art of breaking a large, complex task into smaller, manageable functions. Instead of writing one massive function that does everything, you create several small functions that each handle one piece of the puzzle.
@@ -311,11 +381,11 @@ Each function is simple and focused. If EPF rate changes, you only modify `calcu
 
 This approach makes debugging easier too. If the final number seems wrong, you can test each function individually to find which step has the bug.
 
-## Exercise 1: Rectangle Collision <Badge type="warning" text="Task" />
+## Exercise 3: Rectangle Collision <Badge type="warning" text="Task" />
 
 <Do>
 
-Open `labs/lab02/exercise1/exercise1.py`.
+Open `labs/lab02/exercise3/exercise3.py`.
 
 </Do>
 
@@ -344,11 +414,11 @@ It is easier to check when they **DON'T** overlap:
 If NONE of these are true, they must be touching!
 :::
 
-## Exercise 2: Bouncing Ball Simulation <Badge type="warning" text="Task" />
+## Exercise 4: Bouncing Ball Simulation <Badge type="warning" text="Task" />
 
 <Do>
 
-Open `labs/lab02/exercise2/exercise2.py`.
+Open `labs/lab02/exercise4/exercise4.py`.
 
 </Do>
 
@@ -371,11 +441,11 @@ Your task is to simulate this bouncing behavior.
 
 Write functions that work together to simulate the bouncing ball and return the bounce count and total distance.
 
-## Exercise 3: Level Up Calculator <Badge type="warning" text="Task" />
+## Exercise 5: Level Up Calculator <Badge type="warning" text="Task" />
 
 <Do>
 
-Open `labs/lab02/exercise3/exercise3.py`.
+Open `labs/lab02/exercise5/exercise5.py`.
 
 </Do>
 
@@ -405,11 +475,11 @@ A player has a total amount of XP. Calculate what level they reach and how much 
 
 Write functions that work together to calculate the player's final level and remaining XP.
 
-## Exercise 4: Drone Battery Manager <Badge type="warning" text="Task" />
+## Exercise 6: Drone Battery Manager <Badge type="warning" text="Task" />
 
 <Do>
 
-Open `labs/lab02/exercise4/exercise4.py`.
+Open `labs/lab02/exercise6/exercise6.py`.
 
 </Do>
 
@@ -421,11 +491,11 @@ A drone is performing a forest survey. It consumes **1.5% battery per 10 meters*
 
 Write functions that work together to estimate battery usage for a **round trip** and return if it is safe to fly.
 
-## Exercise 5: ATM Request Processor <Badge type="warning" text="Task" />
+## Exercise 7: ATM Request Processor <Badge type="warning" text="Task" />
 
 <Do>
 
-Open `labs/lab02/exercise5/exercise5.py`.
+Open `labs/lab02/exercise7/exercise7.py`.
 
 </Do>
 
@@ -439,11 +509,11 @@ A bank ATM processes withdrawal requests. For security and mechanical reasons:
 
 Write functions that work together to validate these rules and return the new balance if successful, or an error message.
 
-## Exercise 6: RPG Strike Calculator <Badge type="warning" text="Task" />
+## Exercise 8: RPG Strike Calculator <Badge type="warning" text="Task" />
 
 <Do>
 
-Open `labs/lab02/exercise6/exercise6.py`.
+Open `labs/lab02/exercise8/exercise8.py`.
 
 </Do>
 
@@ -455,11 +525,11 @@ A role-playing game calculates combat damage based on a hero's **Luck** and **Ba
 
 Write functions that work together to calculate the enemy's final health (Health - Damage) and return it.
 
-## Exercise 7: Global Shipping Quoter <Badge type="warning" text="Task" />
+## Exercise 9: Global Shipping Quoter <Badge type="warning" text="Task" />
 
 <Do>
 
-Open `labs/lab02/exercise7/exercise7.py`.
+Open `labs/lab02/exercise9/exercise9.py`.
 
 </Do>
 
@@ -477,11 +547,11 @@ A shipping firm calculates delivery costs based on weight and destination:
 
 Write functions that work together to calculate and return the final shipping quote.
 
-## Exercise 8: Smart Garden Controller <Badge type="warning" text="Task" />
+## Exercise 10: Smart Garden Controller <Badge type="warning" text="Task" />
 
 <Do>
 
-Open `labs/lab02/exercise8/exercise8.py`.
+Open `labs/lab02/exercise10/exercise10.py`.
 
 </Do>
 
