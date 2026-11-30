@@ -22,26 +22,6 @@ title: Lab 2 - Functions 2
 
 </Steps>
 
-## Create Your Practice File
-
-<Steps>
-
-1. In the `Explorer`, right-click `labs/lab02`, choose `New File...` and name it `exercise.py`.
-
-2. Check that it runs:
-
-   ```console
-   $ uv run python labs/lab02/exercise.py
-   ```
-
-   Nothing is printed yet, and there is no error.
-
-</Steps>
-
-::: tip Run it
-Every time this lab says **run it**, save the file with `Ctrl` + `S` and run `uv run python labs/lab02/exercise.py` in the terminal.
-:::
-
 ## Factorization: Don't Repeat Yourself
 
 In programming, **factorization** means taking code that repeats, writing it once as a function, and calling that function instead. The idea comes straight from maths.
