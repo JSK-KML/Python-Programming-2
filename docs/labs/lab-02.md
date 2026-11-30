@@ -521,6 +521,103 @@ There's no error, but the first answer is wrong. `get_grade` printed `A` and gav
 A broken chain doesn't always crash. It can quietly give the wrong answer. If a chain gives a strange result, use the debugger to follow the value from one function to the next.
 :::
 
+## Exercise 3: Global Shipping Quoter <Badge type="warning" text="Task" />
+
+<Do>
+
+Open `labs/lab02/exercise3/exercise3.py`.
+
+</Do>
+
+**Situation:**
+
+A shipping firm calculates delivery costs based on weight and destination:
+
+| Charge | Rate |
+|---|---|
+| Domestic | RM5.00 per kg |
+| International | RM15.00 per kg |
+| Express Surcharge | Flat RM10.00 if the user selects "Express Delivery" |
+
+**Task:**
+
+Write functions that work together to calculate and return the final shipping quote.
+
+## Exercise 4: Rectangle Collision <Badge type="warning" text="Task" />
+
+<Do>
+
+Open `labs/lab02/exercise4/exercise4.py`.
+
+</Do>
+
+**Situation:**
+
+A game engine needs to detect if two objects (rectangles) have crashed into each other.
+
+**Task:**
+
+Write a function `check_collision(x1, y1, w1, h1, x2, y2, w2, h2)` that returns `True` if the rectangles overlap, `False` if they don't.
+
+| Parameter | Meaning |
+|---|---|
+| `x1, y1` | Top-left coordinate of Rectangle 1 |
+| `w1, h1` | Width and height of Rectangle 1 |
+| `x2, y2` | Top-left coordinate of Rectangle 2 |
+| `w2, h2` | Width and height of Rectangle 2 |
+
+::: tip Hint
+It is easier to check when they **DON'T** overlap:
+- Rect 1 is too far to the Left of Rect 2
+- Rect 1 is too far to the Right of Rect 2
+- Rect 1 is too high above Rect 2
+- Rect 1 is too low below Rect 2
+
+If NONE of these are true, they must be touching!
+:::
+
+## Exercise 5: ATM Request Processor <Badge type="warning" text="Task" />
+
+<Do>
+
+Open `labs/lab02/exercise5/exercise5.py`.
+
+</Do>
+
+**Situation:**
+
+A bank ATM processes withdrawal requests. For security and mechanical reasons:
+1. All withdrawals must be in **multiples of RM10**.
+2. The customer must have a **sufficient account balance**.
+
+**Task:**
+
+Write functions that work together to validate these rules and return the new balance if successful, or an error message.
+
+## Commit and Push Your Work
+
+<Steps>
+
+1. Run all the Lab 2 tests one last time.
+
+2. Commit your work and push it to **GitHub**:
+
+   ```console
+   $ git add labs/lab02
+   $ git commit -m "Complete Lab 2: Functions 2"
+   $ git push
+   ...
+      a1b2c3d..e4f5a6b  main -> main
+   ```
+
+3. Refresh `github.com/GITHUB-USERNAME/CP125-Class-Repo` in the browser.
+
+   You see the commit message **Complete Lab 2: Functions 2** on `labs/lab02`.
+
+</Steps>
+
+<!-- Removed from Lab 2 for now: Decomposition and the old Exercises 4, 5, 6, 8 and 10.
+
 ## Decomposition: Breaking Down Complex Problems
 
 Decomposition is the art of breaking a large, complex task into smaller, manageable functions. Instead of writing one massive function that does everything, you create several small functions that each handle one piece of the puzzle.
@@ -589,40 +686,6 @@ Net salary: RM5062.31
 Each function is simple and focused. If EPF rate changes, you only modify `calculate_epf()`. If overtime rules change, you only modify `calculate_overtime()`.
 
 This approach makes debugging easier too. If the final number seems wrong, you can test each function individually to find which step has the bug.
-
-## Exercise 3: Rectangle Collision <Badge type="warning" text="Task" />
-
-<Do>
-
-Open `labs/lab02/exercise3/exercise3.py`.
-
-</Do>
-
-**Situation:**
-
-A game engine needs to detect if two objects (rectangles) have crashed into each other.
-
-**Task:**
-
-Write a function `check_collision(x1, y1, w1, h1, x2, y2, w2, h2)` that returns `True` if the rectangles overlap, `False` if they don't.
-
-| Parameter | Meaning |
-|---|---|
-| `x1, y1` | Top-left coordinate of Rectangle 1 |
-| `w1, h1` | Width and height of Rectangle 1 |
-| `x2, y2` | Top-left coordinate of Rectangle 2 |
-| `w2, h2` | Width and height of Rectangle 2 |
-
-::: tip Hint
-It is easier to check when they **DON'T** overlap:
-- Rect 1 is too far to the Left of Rect 2
-- Rect 1 is too far to the Right of Rect 2
-- Rect 1 is too high above Rect 2
-- Rect 1 is too low below Rect 2
-
-If NONE of these are true, they must be touching!
-:::
-
 ## Exercise 4: Bouncing Ball Simulation <Badge type="warning" text="Task" />
 
 <Do>
@@ -649,7 +712,6 @@ Your task is to simulate this bouncing behavior.
 **Task:**
 
 Write functions that work together to simulate the bouncing ball and return the bounce count and total distance.
-
 ## Exercise 5: Level Up Calculator <Badge type="warning" text="Task" />
 
 <Do>
@@ -683,7 +745,6 @@ A player has a total amount of XP. Calculate what level they reach and how much 
 **Task:**
 
 Write functions that work together to calculate the player's final level and remaining XP.
-
 ## Exercise 6: Drone Battery Manager <Badge type="warning" text="Task" />
 
 <Do>
@@ -699,25 +760,6 @@ A drone is performing a forest survey. It consumes **1.5% battery per 10 meters*
 **Task:**
 
 Write functions that work together to estimate battery usage for a **round trip** and return if it is safe to fly.
-
-## Exercise 7: ATM Request Processor <Badge type="warning" text="Task" />
-
-<Do>
-
-Open `labs/lab02/exercise7/exercise7.py`.
-
-</Do>
-
-**Situation:**
-
-A bank ATM processes withdrawal requests. For security and mechanical reasons:
-1. All withdrawals must be in **multiples of RM10**.
-2. The customer must have a **sufficient account balance**.
-
-**Task:**
-
-Write functions that work together to validate these rules and return the new balance if successful, or an error message.
-
 ## Exercise 8: RPG Strike Calculator <Badge type="warning" text="Task" />
 
 <Do>
@@ -733,29 +775,6 @@ A role-playing game calculates combat damage based on a hero's **Luck** and **Ba
 **Task:**
 
 Write functions that work together to calculate the enemy's final health (Health - Damage) and return it.
-
-## Exercise 9: Global Shipping Quoter <Badge type="warning" text="Task" />
-
-<Do>
-
-Open `labs/lab02/exercise9/exercise9.py`.
-
-</Do>
-
-**Situation:**
-
-A shipping firm calculates delivery costs based on weight and destination:
-
-| Charge | Rate |
-|---|---|
-| Domestic | RM5.00 per kg |
-| International | RM15.00 per kg |
-| Express Surcharge | Flat RM10.00 if the user selects "Express Delivery" |
-
-**Task:**
-
-Write functions that work together to calculate and return the final shipping quote.
-
 ## Exercise 10: Smart Garden Controller <Badge type="warning" text="Task" />
 
 <Do>
@@ -774,27 +793,7 @@ A smart home system manages garden watering. It should turn on the pump ONLY if:
 
 Write functions that work together to decide if the water pump should be triggered.
 
-## Commit and Push Your Work
-
-<Steps>
-
-1. Run all the Lab 2 tests one last time.
-
-2. Commit your work and push it to **GitHub**:
-
-   ```console
-   $ git add labs/lab02
-   $ git commit -m "Complete Lab 2: Functions 2"
-   $ git push
-   ...
-      a1b2c3d..e4f5a6b  main -> main
-   ```
-
-3. Refresh `github.com/GITHUB-USERNAME/CP125-Class-Repo` in the browser.
-
-   You see the commit message **Complete Lab 2: Functions 2** on `labs/lab02`.
-
-</Steps>
+-->
 
 <!-- Previous Lab 2 (Lists and Data Structures), hidden for now.
 
