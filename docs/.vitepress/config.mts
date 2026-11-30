@@ -44,7 +44,7 @@ export default defineConfig({
         text: 'Tutorials',
         items: [
           { text: 'Functions', link: '/tutorials/chapter-functions-tutorial-1' },
-          // { text: 'Lists', link: '/tutorials/chapter-lists-tutorial-1' },
+          { text: 'Lists', link: '/tutorials/chapter-lists-tutorial-1' },
           // { text: 'Tuples', link: '/tutorials/chapter-tuples-tutorial-1' },
           // { text: 'Sets', link: '/tutorials/chapter-sets-tutorial-1' },
           // { text: 'Dictionaries', link: '/tutorials/chapter-dictionaries-tutorial-1' },
@@ -204,10 +204,10 @@ export default defineConfig({
           text: 'Functions',
           link: '/tutorials/chapter-functions-tutorial-1'
         },
-        // {
-          // text: 'Lists',
-          // link: '/tutorials/chapter-lists-tutorial-1'
-        // },
+        {
+          text: 'Lists',
+          link: '/tutorials/chapter-lists-tutorial-1'
+        },
         // {
           // text: 'Tuples',
           // link: '/tutorials/chapter-tuples-tutorial-1'
