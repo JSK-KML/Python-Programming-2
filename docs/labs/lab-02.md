@@ -312,6 +312,215 @@ Break the code into functions that each do **one job**, then use them so that no
 
 The program must still print exactly the same output.
 
+## Chaining Functions
+
+Once each function does one job, you can connect them: the value one function **returns** becomes the **argument** of the next. This is called **chaining**. Think of an assembly line: each station does its part and passes the result on.
+
+### One Job Each
+
+A teacher wants a comment for every test, worked out in three steps: score → percentage → grade → comment. Each step is its own function.
+
+<Do>
+
+Replace everything in `exercise.py` with this:
+
+</Do>
+
+```python
+def calculate_percentage(score, full_marks):
+    return score / full_marks * 100
+
+
+def get_grade(percentage):
+    if percentage >= 80:
+        return "A"
+    elif percentage >= 65:
+        return "B"
+    elif percentage >= 50:
+        return "C"
+    else:
+        return "F"
+
+
+def get_comment(grade):
+    if grade == "A":
+        return "Excellent"
+    elif grade == "B":
+        return "Good"
+    elif grade == "C":
+        return "Pass"
+    else:
+        return "Try again"
+```
+
+### Pass the Result Along
+
+<Do>
+
+Add these lines at the bottom and run it:
+
+</Do>
+
+```python
+percentage = calculate_percentage(42, 50)
+grade = get_grade(percentage)
+comment = get_comment(grade)
+print(percentage, grade, comment)
+```
+
+```console
+$ uv run python labs/lab02/exercise.py
+84.0 A Excellent
+```
+
+Follow the value: `42, 50` go into `calculate_percentage` and `84.0` comes out. `84.0` goes into `get_grade` and `"A"` comes out. `"A"` goes into `get_comment` and `"Excellent"` comes out.
+
+### Chain in One Line
+
+You can also put one call directly inside another, without the variables in between:
+
+```python
+print(get_comment(get_grade(calculate_percentage(42, 50))))
+```
+
+```console
+$ uv run python labs/lab02/exercise.py
+Excellent
+```
+
+**Python** works from the **inside out**: first `calculate_percentage`, then `get_grade`, then `get_comment`.
+
+::: tip Which way to write it?
+The step-by-step version is easier to read and to check in the debugger. Use the one-line version only for short chains.
+:::
+
+### The Order Python Runs It
+
+A function can call another function that is defined **further down** the file. Here, `make_report` uses all three functions, but it comes first.
+
+<Do>
+
+Replace everything in `exercise.py` with this and run it:
+
+</Do>
+
+```python:line-numbers
+def make_report(score, full_marks):
+    percentage = calculate_percentage(score, full_marks)
+    grade = get_grade(percentage)
+    return get_comment(grade)
+
+
+def calculate_percentage(score, full_marks):
+    return score / full_marks * 100
+
+
+def get_grade(percentage):
+    if percentage >= 80:
+        return "A"
+    elif percentage >= 65:
+        return "B"
+    elif percentage >= 50:
+        return "C"
+    else:
+        return "F"
+
+
+def get_comment(grade):
+    if grade == "A":
+        return "Excellent"
+    elif grade == "B":
+        return "Good"
+    elif grade == "C":
+        return "Pass"
+    else:
+        return "Try again"
+
+
+print(make_report(42, 50))
+print(make_report(30, 50))
+```
+
+```console
+$ uv run python labs/lab02/exercise.py
+Excellent
+Pass
+```
+
+It works, even though line 2 uses `calculate_percentage` before line 7 defines it. This is the order **Python** really runs the file:
+
+<Timeline>
+<TimelineItem date="Lines 1–4" title="Read def make_report">
+
+**Python** remembers `make_report`. It does **not** run its body, so it does not look for `calculate_percentage` yet.
+
+</TimelineItem>
+<TimelineItem date="Lines 7–30" title="Read the other three defs">
+
+**Python** remembers `calculate_percentage`, `get_grade` and `get_comment`. Now all four functions exist.
+
+</TimelineItem>
+<TimelineItem date="Line 33" title="Call make_report(42, 50)">
+
+Only now does the body of `make_report` run, with `score = 42` and `full_marks = 50`.
+
+</TimelineItem>
+<TimelineItem date="Lines 2–4" title="Run the chain">
+
+`calculate_percentage` gives back `84.0`, `get_grade` gives back `"A"`, and `get_comment` gives back `"Excellent"`. All three exist by now, so every call works.
+
+</TimelineItem>
+<TimelineItem date="Line 33" title="Back to print">
+
+`make_report` returns `"Excellent"`, and `print` shows it. Line 34 does the same with `30, 50` and prints `Pass`.
+
+</TimelineItem>
+</Timeline>
+
+What matters is not where a function is **written**, but whether it is defined by the time the call **runs**.
+
+<Do>
+
+Move the line `print(make_report(42, 50))` up so it sits just below `make_report` (before line 7), and run it again:
+
+</Do>
+
+```console
+$ uv run python labs/lab02/exercise.py
+Traceback (most recent call last):
+  ...
+NameError: name 'calculate_percentage' is not defined
+```
+
+This time the call runs **before** **Python** has reached the `def` of `calculate_percentage`, so the chain breaks at its first link. Move the line back to the bottom.
+
+::: tip Where to put the calls
+Put all your `def`s first and your calls at the bottom of the file. Then every function exists before anything runs, in any order you like.
+:::
+
+### A Broken Link
+
+Chaining only works if every function **returns** its result.
+
+<Do>
+
+In `get_grade`, change `return "A"` to `print("A")` and run it again:
+
+</Do>
+
+```console
+$ uv run python labs/lab02/exercise.py
+A
+Try again
+Pass
+```
+
+There's no error, but the first answer is wrong. `get_grade` printed `A` and gave back `None`, so `get_comment` received `None` and said `"Try again"`. One function that prints instead of returning breaks the whole chain, without a word.
+
+::: warning Problem
+A broken chain doesn't always crash. It can quietly give the wrong answer. If a chain gives a strange result, use the debugger to follow the value from one function to the next.
+:::
+
 ## Decomposition: Breaking Down Complex Problems
 
 Decomposition is the art of breaking a large, complex task into smaller, manageable functions. Instead of writing one massive function that does everything, you create several small functions that each handle one piece of the puzzle.
