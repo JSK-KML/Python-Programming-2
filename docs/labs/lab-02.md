@@ -183,13 +183,22 @@ This function does three completely different jobs. What if you want to change h
 
 ### Splitting Responsibilities
 
-A better approach is to split this into three focused functions:
+Give each job its own function. Every function does one thing and gives back **one** value.
+
+<Do>
+
+Replace the code in `exercise.py` with this and run it:
+
+</Do>
 
 ```python
-def get_student_data():
-    name = input("Enter student name: ")
-    score = int(input("Enter score: "))
-    return name, score
+def get_name():
+    return input("Enter student name: ")
+
+
+def get_score():
+    return int(input("Enter score: "))
+
 
 def determine_status(score):
     if score >= 50:
@@ -197,26 +206,38 @@ def determine_status(score):
     else:
         return "Fail"
 
+
 def display_results(name, score, status):
     print(f"Student: {name}")
     print(f"Score: {score}")
     print(f"Status: {status}")
 
-# Use them together
-student_name, student_score = get_student_data()
-student_status = determine_status(student_score)
-display_results(student_name, student_score, student_status)
+
+name = get_name()
+score = get_score()
+status = determine_status(score)
+display_results(name, score, status)
 ```
 
-Now each function has one clear purpose:
+```console
+$ uv run python labs/lab02/exercise.py
+Enter student name: Ali
+Enter score: 72
+Student: Ali
+Score: 72
+Status: Pass
+```
+
+The output is the same, but now each function has one clear job:
 
 | Function | Its one job |
 |---|---|
-| `get_student_data()` | Handles input |
-| `determine_status()` | Makes the pass/fail decision |
-| `display_results()` | Shows information |
+| `get_name()` | Asks for the student's name |
+| `get_score()` | Asks for the score |
+| `determine_status()` | Decides pass or fail |
+| `display_results()` | Shows the result |
 
-If the passing grade changes to 60, you only modify `determine_status()`. The other functions remain untouched.
+If the passing mark changes to 60, you only change `determine_status()`. The other functions stay exactly as they are.
 
 ::: tip The 5-word test
 If you can't describe what a function does in 5 words or less, it probably does too much and should be split.
