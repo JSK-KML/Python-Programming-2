@@ -266,10 +266,23 @@ The mall's program already works, but every car is handled by one long block tha
 
 **Task:**
 
-Break the code into functions that each do **one job**, then use them so that no calculation is repeated:
+Break the code into functions that each do **one job**. You only need to write **two** functions:
 
-1. `time_to_minutes`: turns a time of day into minutes
-2. `calculate_parking_fee`: works out the fee for a parking stay
+| Function | What goes in | What comes back |
+|---|---|---|
+| `time_to_minutes` | A time of day, as its **hour** and its **minute**. For 8:50, the hour is `8` and the minute is `50` | That time counted in **minutes from midnight**: 8:50 is `8 × 60 + 50 = 530` |
+| `calculate_parking_fee` | How many minutes the car was parked | The fee in RM, following the table above |
+
+For every car, the program should then:
+
+1. Use `time_to_minutes` twice: once for the entry time and once for the exit time.
+2. Subtract the two to get the minutes parked.
+3. Give the minutes parked to `calculate_parking_fee`.
+4. Print the ticket, exactly as before.
+
+::: info Only two jobs are factorized
+You are **not** turning everything into functions. Only these two jobs move into functions. The car details, the subtraction and the `print` stay in the main program, once for each car.
+:::
 
 The program must still print exactly the same output.
 
@@ -306,10 +319,23 @@ The program already works, but each order is one long block that works out the d
 
 **Task:**
 
-Break the code into functions that each do **one job**, then use them so that no calculation is repeated:
+Break the code into functions that each do **one job**. You only need to write **two** functions:
 
-1. `calculate_discount`: works out the discount on an order
-2. `calculate_delivery_fee`: works out the delivery fee
+| Function | What goes in | What comes back |
+|---|---|---|
+| `calculate_discount` | The order amount (price × quantity) | The **discount** in RM, not the amount after the discount. For RM105.00 it is `10.50` |
+| `calculate_delivery_fee` | The amount **after** the discount, and the distance in km | The delivery fee in RM, following the second table |
+
+For every order, the program should then:
+
+1. Work out the order amount (price × quantity).
+2. Give it to `calculate_discount`, and take the discount away from the order amount.
+3. Give the amount after the discount and the distance to `calculate_delivery_fee`.
+4. Add the delivery fee to get the total, and print it, exactly as before.
+
+::: info Only two jobs are factorized
+You are **not** turning everything into functions. Only the discount rule and the delivery rule move into functions. The order details, the adding and subtracting, and the `print` stay in the main program, once for each order.
+:::
 
 The program must still print exactly the same output.
 
