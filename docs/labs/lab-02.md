@@ -270,7 +270,7 @@ Break the code into functions that each do **one job**. You only need to write *
 
 | Function | What goes in | What comes back |
 |---|---|---|
-| `time_to_minutes` | A time of day, as its **hour** and its **minute**. For 8:50, the hour is `8` and the minute is `50` | That time counted in **minutes from midnight**: 8:50 is `8 × 60 + 50 = 530` |
+| `time_to_minutes` | A time of day, as its **hour** and its **minute**. For 8:50, the hour is `8` and the minute is `50` | That time counted in **minutes from midnight**: 8:50 is `530` |
 | `calculate_parking_fee` | How many minutes the car was parked | The fee in RM, following the table above |
 
 For every car, the program should then:
