@@ -708,3 +708,100 @@ Toll charges: RM52.50
 :::
 
 ---
+
+## **Exercise 4: Multiple Functions**
+
+### **Scenario 1: Dean's List**
+
+::: tip Answer
+```python
+def get_grade_point(mark):
+    if mark >= 80:
+        return 4.0
+    elif mark >= 65:
+        return 3.0
+    elif mark >= 50:
+        return 2.0
+    else:
+        return 0.0
+
+
+def calculate_gpa(mark1, mark2, mark3, mark4):
+    total = get_grade_point(mark1) + get_grade_point(mark2) + get_grade_point(mark3) + get_grade_point(mark4)
+    return total / 4
+
+
+def is_deans_list(mark1, mark2, mark3, mark4):
+    if calculate_gpa(mark1, mark2, mark3, mark4) < 3.5:
+        return False
+    if get_grade_point(mark1) < 3.0 or get_grade_point(mark2) < 3.0 or get_grade_point(mark3) < 3.0 or get_grade_point(mark4) < 3.0:
+        return False
+    return True
+```
+
+`get_grade_point` is written once and used 8 times. Without it, the grade table would have to be written out for every mark.
+:::
+
+---
+
+### **Scenario 2: Leap Year Calendar**
+
+::: tip Answer
+```python
+def is_leap_year(year):
+    if year % 400 == 0:
+        return True
+    elif year % 100 == 0:
+        return False
+    elif year % 4 == 0:
+        return True
+    else:
+        return False
+
+
+def count_leap_years(start, end):
+    count = 0
+    year = start
+    while year <= end:
+        if is_leap_year(year):
+            count = count + 1
+        year = year + 1
+    return count
+
+
+def next_leap_year(year):
+    year = year + 1
+    while not is_leap_year(year):
+        year = year + 1
+    return year
+```
+
+Both loops use `is_leap_year`, so the leap year rule is written only once.
+:::
+
+---
+
+### **Scenario 3: Mark Entry**
+
+::: tip Answer
+```python
+def read_mark(subject):
+    mark = int(input(f"{subject} mark: "))
+    while mark < 0 or mark > 100:
+        print("Invalid, enter 0 to 100")
+        mark = int(input(f"{subject} mark: "))
+    return mark
+
+
+def calculate_average():
+    total = read_mark("Maths") + read_mark("Physics") + read_mark("Chemistry")
+    return total / 3
+
+
+print(calculate_average())
+```
+
+The "ask until valid" loop is inside `read_mark`, so it is written once and used for all 3 subjects.
+:::
+
+---

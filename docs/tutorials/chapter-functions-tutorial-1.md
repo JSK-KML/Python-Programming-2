@@ -524,3 +524,89 @@ print(f"Best day: Day {best_day} (RM{best_amount})")
 print(f"Days below target: {low_days}")
 ```
 
+
+---
+
+## **Exercise 4: Multiple Functions** <Badge type="tip" text="Question" />
+
+**Each scenario needs more than one function. Some functions must call other functions, so the same work is written only once.**
+
+---
+
+### **Scenario 1: Dean's List**
+
+A college works out each student's GPA from 4 subjects. Every mark is first turned into a grade point:
+
+| Mark | Grade point |
+|---|---|
+| 80 and above | 4.0 |
+| 65 – 79 | 3.0 |
+| 50 – 64 | 2.0 |
+| Below 50 | 0.0 |
+
+The GPA is the average of the 4 grade points.
+
+A student is on the **Dean's List** only if:
+- the GPA is **3.5 or more**, and
+- **no** subject has a grade point below **3.0**.
+
+Write three functions:
+
+1. `get_grade_point`: returns the grade point for one mark.
+2. `calculate_gpa`: takes the 4 marks and returns the GPA.
+3. `is_deans_list`: takes the 4 marks and returns `True` if the student is on the Dean's List, `False` otherwise.
+
+**Test with:**
+- `get_grade_point(85)` → `4.0`
+- `get_grade_point(55)` → `2.0`
+- `calculate_gpa(85, 90, 72, 80)` → `3.75`
+- `calculate_gpa(65, 55, 45, 30)` → `1.25`
+- `is_deans_list(85, 90, 72, 80)` → `True`
+- `is_deans_list(95, 95, 95, 55)` → `False`
+- `is_deans_list(80, 70, 68, 66)` → `False`
+
+---
+
+### **Scenario 2: Leap Year Calendar**
+
+A year is a leap year if it divides by 4, **except** years that divide by 100 are not, **unless** they also divide by 400.
+
+Write three functions:
+
+1. `is_leap_year`: returns `True` if a year is a leap year, `False` otherwise.
+2. `count_leap_years`: returns how many leap years there are from a start year to an end year, including both.
+3. `next_leap_year`: returns the first leap year **after** a given year.
+
+Both `count_leap_years` and `next_leap_year` must use `is_leap_year`.
+
+**Test with:**
+- `count_leap_years(2000, 2030)` → `8`
+- `count_leap_years(1890, 1910)` → `4`
+- `count_leap_years(2021, 2023)` → `0`
+- `next_leap_year(2026)` → `2028`
+- `next_leap_year(2024)` → `2028`
+- `next_leap_year(1896)` → `1904`
+
+---
+
+### **Scenario 3: Mark Entry**
+
+A lecturer types in the marks for Maths, Physics and Chemistry. A mark must be from 0 to 100. If it is not, the program shows `Invalid, enter 0 to 100` and asks again, **until a valid mark is entered**.
+
+Write two functions:
+
+1. `read_mark`: asks for one subject's mark, keeps asking until it is valid, and returns the mark.
+2. `calculate_average`: reads the 3 marks using `read_mark` and returns their average.
+
+**Test with** typing `80`, `150`, `70`, `-5`, `90`:
+
+```
+Maths mark: 80
+Physics mark: 150
+Invalid, enter 0 to 100
+Physics mark: 70
+Chemistry mark: -5
+Invalid, enter 0 to 100
+Chemistry mark: 90
+80.0
+```
