@@ -569,7 +569,19 @@ Write three functions:
 
 ### **Scenario 2: Leap Year Calendar**
 
-A year is a leap year if it divides by 4, **except** years that divide by 100 are not, **unless** they also divide by 400.
+A leap year has 366 days instead of 365. To decide if a year is a leap year, check these rules in order:
+
+1. If the year divides exactly by **400**, it **is** a leap year.
+2. Otherwise, if it divides exactly by **100**, it is **not** a leap year.
+3. Otherwise, if it divides exactly by **4**, it **is** a leap year.
+4. Otherwise, it is **not** a leap year.
+
+| Year | Leap year? | Why |
+|---|---|---|
+| 2000 | Yes | Divides by 400 |
+| 1900 | No | Divides by 100, but not by 400 |
+| 2024 | Yes | Divides by 4, but not by 100 |
+| 2023 | No | Does not divide by 4 |
 
 Write three functions:
 
