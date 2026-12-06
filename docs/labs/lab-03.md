@@ -263,6 +263,144 @@ print(numbers)  # [10, 25, 30]
 
 Try this yourself. Change different indices and see what happens.
 
+## Looping Through a List
+
+To work with every item in a list, you loop through it. There are two ways: **with a counter**, or **for each item**.
+
+### How Many Items: len()
+
+`len()` gives the number of items in a list.
+
+```python
+scores = [85, 92, 78, 88]
+print(len(scores))
+```
+
+```console
+$ uv run python labs/lab03/exercise.py
+4
+```
+
+The positions go from `0` to `len(scores) - 1`, so the last position here is `3`.
+
+### Loop with a Counter
+
+A counter `i` walks through the positions `0, 1, 2, 3`, and `scores[i]` is the item at that position.
+
+<Do>
+
+Copy this into `exercise.py` and run it:
+
+</Do>
+
+<Tabs label="Loop with a counter">
+<Tab label="for">
+
+```python
+scores = [85, 92, 78, 88]
+
+for i in range(len(scores)):
+    print(i, scores[i])
+```
+
+</Tab>
+<Tab label="while">
+
+```python
+scores = [85, 92, 78, 88]
+
+i = 0
+while i < len(scores):
+    print(i, scores[i])
+    i = i + 1
+```
+
+</Tab>
+</Tabs>
+
+```console
+$ uv run python labs/lab03/exercise.py
+0 85
+1 92
+2 78
+3 88
+```
+
+Both versions are the **same idea** with different syntax: a counter that goes up by one until it reaches `len(scores)`.
+
+Use a counter when you need the **position**, for example to compare an item with the one next to it:
+
+```python
+temps = [30, 32, 31, 35]
+
+for i in range(len(temps) - 1):
+    if temps[i + 1] > temps[i]:
+        print("Day", i + 1, "was warmer than day", i)
+```
+
+```console
+$ uv run python labs/lab03/exercise.py
+Day 1 was warmer than day 0
+Day 3 was warmer than day 2
+```
+
+::: warning Stop one early
+The loop goes to `len(temps) - 1`, not `len(temps)`. On the last day there is no next day, so `temps[i + 1]` would cause an `IndexError`.
+:::
+
+### For-Each Loop
+
+A for-each loop gives you each **item** directly, without a counter.
+
+```python
+names = ["Ali", "Sara", "Ahmad"]
+
+for item in names:
+    print("Hello", item)
+```
+
+```console
+$ uv run python labs/lab03/exercise.py
+Hello Ali
+Hello Sara
+Hello Ahmad
+```
+
+Before you write a for-each loop, always ask: **what is the item, and what is its data type?** If you don't know what the item is, you don't know what you can do with it.
+
+| Loop | Each item is | Data type |
+|---|---|---|
+| `for item in scores:` | one mark | `int` |
+| `for item in names:` | one name | `str` |
+| `for item in prices:` | one price | `float` |
+
+This habit matters beyond lists. The for-each loop works on every data structure you will meet, but **the item is not always what you expect**. When you loop over a dictionary in Topic 3, the item is the **key**, not the value.
+
+::: warning Name it item
+Call the loop variable `item` (or `element`), not the singular of the list's name. `name` and `names` differ by one letter, and mixing them up is easy and hard to spot:
+
+```python
+for name in names:
+    print(names)
+```
+
+```console
+$ uv run python labs/lab03/exercise.py
+['Ali', 'Sara', 'Ahmad']
+['Ali', 'Sara', 'Ahmad']
+['Ali', 'Sara', 'Ahmad']
+```
+
+There is no error. It prints the whole list three times, because `names` was typed instead of `name`. With `for item in names:`, the two names look nothing alike.
+:::
+
+### Which Loop to Use
+
+| You need | Use |
+|---|---|
+| Only the items, one by one | For-each loop |
+| The position, or the item next to it | Loop with a counter |
+
 ## Using Lists Well
 
 **Python** lets you put almost anything in a list. That doesn't mean you should. A list works best for **many of the same thing**, where the position of an item has no special meaning.
