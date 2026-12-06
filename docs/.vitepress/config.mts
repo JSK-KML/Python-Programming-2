@@ -61,7 +61,7 @@ export default defineConfig({
           { text: 'Pre-Lab', link: '/labs/pre-lab-01' },
           { text: 'Lab 1', link: '/labs/lab-01' },
           { text: 'Lab 2', link: '/labs/lab-02' },
-          // { text: 'Lab 3', link: '/labs/lab-03' },
+          { text: 'Lab 3', link: '/labs/lab-03' },
           // { text: 'Lab 4', link: '/labs/lab-04' },
           // { text: 'Lab 5', link: '/labs/lab-05' },
           // { text: 'Lab 6', link: '/labs/lab-06' },
@@ -135,10 +135,10 @@ export default defineConfig({
           text: 'Lab 2',
           link: '/labs/lab-02'
         },
-        // {
-          // text: 'Lab 3',
-          // link: '/labs/lab-03'
-        // },
+        {
+          text: 'Lab 3',
+          link: '/labs/lab-03'
+        },
         // {
           // text: 'Lab 4',
           // link: '/labs/lab-04'
