@@ -523,7 +523,7 @@ Count = 2
 
 **Task:**
 
-Write a function `count_bright_spots` that returns the number of bright spots. The first and last pixels are never bright spots, because each has only one neighbour.
+Write a function `count_bright_spots` that takes a list of pixel values and returns the number of bright spots. The first and last pixels are never bright spots, because each has only one neighbour.
 
 ## Exercise 2: Subway Station Hop Counter <Badge type="warning" text="Task" />
 
@@ -550,8 +550,8 @@ From "Marina" to "Unknown"
 **Task:**
 
 Write two functions:
-1. `find_station`: returns a station's position in the list, or `-1` if it doesn't exist
-2. `count_stops`: returns the number of stops from one station to another, or `-1` if either station doesn't exist. It must use `find_station`
+1. `find_station`: takes the list of stations and a station name, and returns that station's position in the list, or `-1` if it doesn't exist
+2. `count_stops`: takes the list of stations, a starting station and an ending station, and returns the number of stops between them, or `-1` if either station doesn't exist. It must use `find_station`
 
 ## Exercise 3: Cinema Seat Finder <Badge type="warning" text="Task" />
 
@@ -572,7 +572,7 @@ Adjacent empty pairs found at positions (1,2) and (6,7)
 
 **Task:**
 
-Write a function `has_adjacent_seats` that returns `True` if two empty seats are next to each other anywhere in the row, `False` otherwise.
+Write a function `has_adjacent_seats` that takes a list of seats and returns `True` if two empty seats are next to each other anywhere in the row, `False` otherwise.
 
 ## Exercise 4: Weather Trend Analyzer <Badge type="warning" text="Task" />
 
@@ -593,7 +593,7 @@ Days 3-4-5: 28 → 30 → 32 (increasing twice) → Warming trend found
 
 **Task:**
 
-Write a function `has_warming_trend` that returns `True` if a warming trend exists anywhere in the list, `False` otherwise. A temperature that stays the same is not an increase.
+Write a function `has_warming_trend` that takes a list of daily temperatures and returns `True` if a warming trend exists anywhere in the list, `False` otherwise. A temperature that stays the same is not an increase.
 
 ## Exercise 5: Race Overtake Detector <Badge type="warning" text="Task" />
 
@@ -628,8 +628,8 @@ Did Car 5 overtake Car 3?
 **Task:**
 
 Write two functions:
-1. `find_position`: returns a car's position in a checkpoint list
-2. `did_overtake`: returns `True` if a car was behind another car at Checkpoint 1 and ahead of it at Checkpoint 2, `False` otherwise. It must use `find_position`
+1. `find_position`: takes a checkpoint list and a car number, and returns that car's position in the list
+2. `did_overtake`: takes the Checkpoint 1 list, the Checkpoint 2 list, a car number and another car number, and returns `True` if the first car was behind the other car at Checkpoint 1 and ahead of it at Checkpoint 2, `False` otherwise. It must use `find_position`
 
 ## Commit and Push Your Work
 
