@@ -384,6 +384,88 @@ A museum records the name of every visitor, one list for Saturday and one for Su
 
 Write a function `count_unique_visitors` that takes the Saturday list and the Sunday list, and returns the number of different people who visited.
 
+## Holiday Homework: Exercises 6 to 8 <Badge type="danger" text="Submit" />
+
+Exercises 6, 7 and 8 are your **holiday homework**. Unlike Exercises 1 to 5, you submit them to your lecturer.
+
+::: warning How to submit
+1. Create **one** file called `exercise-6-7-8.py` in `/labs/lab04/`.
+2. Write the functions for all three exercises in that file.
+3. Upload the file to the Google Form for your class:
+
+   | Class | Submission link |
+   |---|---|
+   | C01 | |
+   | C02 | |
+   | C03 | |
+
+4. Fill in all the required information in the form.
+:::
+
+Make sure the file runs without errors before you submit it.
+
+### Exercise 6: Overdraft Days <Badge type="warning" text="Task" />
+
+**Situation:**
+
+A bank account starts with a balance. Each day there is **one transaction**: a positive number is money in, and a negative number is money out. The transactions are stored in a list in day order, so position `0` is the first day.
+
+The bank wants to know every day the account ends **below zero** after that day's transaction.
+
+**Example:**
+
+| Input | Output |
+|---|---|
+| `100`, `[-50, -80, -10, 200, -300]` | `[1, 2, 4]` |
+| `50`, `[20, -10]` | `[]` |
+| `0`, `[-1, 1, -1]` | `[0, 2]` |
+
+**Task:**
+
+Write a function `find_overdraft_days` that takes the starting balance and the list of transactions, and returns a list of the positions of the days that end with the balance below zero.
+
+### Exercise 7: Longest Dry Spell <Badge type="warning" text="Task" />
+
+**Situation:**
+
+A weather station records the rainfall in mm, **one reading per day**. A day with `0` rainfall is a dry day. A **dry spell** is a run of dry days in a row.
+
+The farmers want to know the length of every dry spell, and the longest one.
+
+**Example:**
+
+| Input | Dry spells | Longest |
+|---|---|---|
+| `[0, 0, 5, 0, 0, 0, 2, 0]` | `[2, 3, 1]` | `3` |
+| `[0, 4, 0, 0]` | `[1, 2]` | `2` |
+| `[0, 0, 0]` | `[3]` | `3` |
+| `[1, 2]` | `[]` | `0` |
+
+**Task:**
+
+Write two functions:
+1. `get_dry_spells`: takes the list of rainfall readings, and returns a list of the length of each dry spell, in order
+2. `find_longest_dry_spell`: takes the list of rainfall readings, and returns the length of the longest dry spell, or `0` if there are no dry days. It must use `get_dry_spells`
+
+### Exercise 8: Personal Bests <Badge type="warning" text="Task" />
+
+**Situation:**
+
+A runner records each race time in seconds, in race order. A race is a **personal best** only if its time is lower than **every** race before it, not just the one before. The first race always counts as a personal best. A time equal to the best so far does not count.
+
+**Example:**
+
+| Input | Output |
+|---|---|
+| `[60, 50, 55, 52]` | `[0, 1]` |
+| `[60, 58, 59, 55, 55, 57]` | `[0, 1, 3]` |
+| `[50, 52, 54]` | `[0]` |
+| `[]` | `[]` |
+
+**Task:**
+
+Write a function `find_personal_bests` that takes the list of race times, and returns a list of the positions of the races that set a personal best.
+
 ## Commit and Push Your Work
 
 <Steps>
