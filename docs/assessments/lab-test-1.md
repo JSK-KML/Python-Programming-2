@@ -30,3 +30,15 @@
 - Ensure the program runs without errors
 
 # Questions
+
+<br>
+
+<iframe src="/Python-Programming-2/assessments/practical-test-1.pdf" width="100%" height="600" allowfullscreen></iframe>
+
+<br>
+
+<a href="/Python-Programming-2/assessments/practical-test-1.pdf" target="_blank" rel="noopener">
+  <button class="open-pdf-btn">
+    Open Fullscreen
+  </button>
+</a>
