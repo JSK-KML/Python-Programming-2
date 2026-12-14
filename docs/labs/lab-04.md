@@ -386,9 +386,8 @@ Write a function `count_unique_visitors` that takes the Saturday list and the Su
 
 ## Holiday Homework: Exercises 6 to 8 <Badge type="danger" text="Submit" />
 
-Exercises 6, 7 and 8 are your **holiday homework**. Unlike Exercises 1 to 5, you submit them to your lecturer.
+Exercises 6, 7 and 8 are your **holiday homework**.
 
-::: warning How to submit
 1. Create **one** file called `exercise-6-7-8.py` in `/labs/lab04/`.
 2. Write the functions for all three exercises in that file.
 3. Upload the file to the Google Form for your class:
@@ -400,7 +399,6 @@ Exercises 6, 7 and 8 are your **holiday homework**. Unlike Exercises 1 to 5, you
    | C03 | |
 
 4. Fill in all the required information in the form.
-:::
 
 Make sure the file runs without errors before you submit it.
 
