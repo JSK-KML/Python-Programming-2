@@ -31,6 +31,8 @@
 
 # Questions
 
+<!--
+
 <br>
 
 <iframe src="/Python-Programming-2/assessments/practical-test-1.pdf" width="100%" height="600" allowfullscreen></iframe>
@@ -42,3 +44,4 @@
     Open Fullscreen
   </button>
 </a>
+-->
