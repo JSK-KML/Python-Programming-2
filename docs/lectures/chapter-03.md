@@ -40,6 +40,7 @@ outline: deep
 <br>
 <br>
 
+<!--
 ## Additional Chapter 3 Lecture: Sets
 
 <br>
@@ -75,3 +76,4 @@ outline: deep
 
 <br>
 <br>
+-->

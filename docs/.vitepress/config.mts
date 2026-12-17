@@ -80,7 +80,7 @@ export default defineConfig({
         items: [
           { text: 'Chapter 1', link: '/lectures/chapter-01' },
           { text: 'Chapter 2', link: '/lectures/chapter-02' },
-          // { text: 'Chapter 3', link: '/lectures/chapter-03' },
+          { text: 'Chapter 3', link: '/lectures/chapter-03' },
           // { text: 'Chapter 4', link: '/lectures/chapter-04' },
           // { text: 'Chapter 5', link: '/lectures/chapter-05' },
           // { text: 'Chapter 6', link: '/lectures/chapter-06' },
@@ -182,10 +182,10 @@ export default defineConfig({
           text: 'Chapter 2',
           link: '/lectures/chapter-02'
         },
-        // {
-          // text: 'Chapter 3',
-          // link: '/lectures/chapter-03'
-        // },
+        {
+          text: 'Chapter 3',
+          link: '/lectures/chapter-03'
+        },
         // {
           // text: 'Chapter 4',
           // link: '/lectures/chapter-04'
