@@ -396,7 +396,7 @@ Exercises 6, 7 and 8 are your **holiday homework**.
    |---|---|
    | C01 | |
    | C02 | |
-   | C03 | |
+   | C03 | [Submit here](https://forms.gle/x4t2urqzUM5yuVJF7) |
 
 4. Fill in all the required information in the form.
 
