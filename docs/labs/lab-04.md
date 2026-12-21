@@ -394,8 +394,8 @@ Exercises 6, 7 and 8 are your **holiday homework**.
 
    | Class | Submission link |
    |---|---|
-   | C01 | |
-   | C02 | |
+   | C01 | [Submit here](https://forms.gle/b4G3wz7gY6DEe1WV8) |
+   | C02 | [Submit here](https://forms.gle/3qtLPEBGJNeBxoqj8) |
    | C03 | [Submit here](https://forms.gle/x4t2urqzUM5yuVJF7) |
 
 4. Fill in all the required information in the form.
